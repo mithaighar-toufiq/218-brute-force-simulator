@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>218 Brute-Force Simulator - Cybersecurity</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="26" width="44" height="30" rx="5" fill="#1c1917" stroke="#ea580c" stroke-width="3"/><path d="M20 26 v-6 a12 12 0 0 1 24 0 v6" fill="none" stroke="#ea580c" stroke-width="4"/><circle cx="32" cy="39" r="4.5" fill="#ea580c"/><path d="M32 42 v6" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/><path d="M14 14 l6 4 M50 14 l-6 4 M32 8 v7" stroke="#facc15" stroke-width="3" stroke-linecap="round"/></svg>
+    <div>
+      <p class="kicker">Project 218 <span class="tag">Cybersecurity</span></p>
+      <h1>Brute-Force Simulator</h1>
+      <p class="sub">See the maths of password cracking speed - and why length wins.</p>
+    </div>
+  </div>
+  <p class="sim-badge">EDUCATIONAL SIMULATION</p>
+</header>
+<main>
+  <section class="notice">
+    <strong>This is a simulation for learning password strength. It is not an attack tool.</strong>
+    It does not try passwords against any account, website or file, and it never will.
+    What you type is analysed locally in this page only - never stored, never sent anywhere.
+    For your own system and learning only. Never test other people's systems without written permission.
+    Tip: test a made-up password here, not a real one you use elsewhere.
+  </section>
+
+  <section class="card">
+    <h2>Password to analyse</h2>
+    <div class="form">
+      <label>Password (stays in this page, cleared on lock of the tab)
+        <input id="pwInput" type="password" autocomplete="off" placeholder="Type a sample password">
+      </label>
+      <div class="row">
+        <button id="showBtn" type="button" class="ghost">Show</button>
+        <button id="clearBtn" type="button" class="ghost">Clear</button>
+        <button id="sampleBtn" type="button" class="ghost">Try a sample</button>
+      </div>
+    </div>
+    <div class="meter-wrap">
+      <div class="meter"><div id="meterFill"></div></div>
+      <p id="verdict" class="verdict">Type a password to see its strength.</p>
+    </div>
+    <div id="statsOut"></div>
+    <p id="commonWarn" class="error" role="alert"></p>
+  </section>
+
+  <section class="card">
+    <h2>Crack-time estimates</h2>
+    <p class="hint">Average time to find the password is half the keyspace divided by the guessing rate,
+    because on average an attacker searches half of all combinations. Rates below are stated assumptions
+    for learning; real speeds depend on the hash and hardware.</p>
+    <div id="ratesOut"></div>
+    <div class="math-box">
+      <h3>The maths, shown</h3>
+      <pre id="mathOut">Entropy and keyspace maths will appear here.</pre>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Simulated attempt counter</h2>
+    <p class="hint">A visual simulation only. The counter ticks at a scaled speed so you can feel the
+    difference between attack rates. It is not guessing your password and nothing leaves this page.</p>
+    <div class="form">
+      <label>Simulated attacker
+        <select id="rateSelect">
+          <option value="online">Online, throttled (100 guesses per hour)</option>
+          <option value="offline" selected>Offline fast hash (10 billion guesses per second)</option>
+          <option value="gpu">GPU rig (100 billion guesses per second)</option>
+        </select>
+      </label>
+      <div class="row">
+        <button id="simBtn" type="button">Start simulation</button>
+        <button id="simResetBtn" type="button" class="ghost">Reset counter</button>
+      </div>
+    </div>
+    <p class="counter" id="counterOut">0</p>
+    <p class="hint" id="simNote">Simulated guesses so far. Progress is drawn on a log scale because real keyspaces are far too large to draw linearly.</p>
+    <div class="meter"><div id="simFill"></div></div>
+    <p class="hint" id="simStatus"></p>
+  </section>
+
+  <section class="card">
+    <h2>Make it stronger</h2>
+    <ul id="tipsOut" class="steps"></ul>
+    <h3>Assumptions used on this page</h3>
+    <ul class="steps">
+      <li>Character classes: lowercase 26, uppercase 26, digits 10, symbols and space 33. Charset size is the sum of the classes your password actually uses.</li>
+      <li>Entropy in bits = length x log2(charset size). Keyspace = charset size raised to the length.</li>
+      <li>Online throttled attack: 100 guesses per hour (login rate limiting doing its job).</li>
+      <li>Offline fast hash: 10,000,000,000 guesses per second (a leaked database hashed with a fast hash, one strong GPU).</li>
+      <li>GPU rig: 100,000,000,000 guesses per second (several GPUs, same fast hash).</li>
+      <li>Slow password hashing (bcrypt, scrypt, Argon2) cuts offline rates by many orders of magnitude - that is why services must use it.</li>
+      <li>The maths assumes a truly random password from its charset. Human-chosen passwords are far more predictable, so treat these numbers as a best case.</li>
+    </ul>
+  </section>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body>
+</html>
